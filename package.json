@@ -12,6 +12,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@next/third-parties": "^14.2.17",
     "@techstark/opencv-js": "^4.10.0-release.1",
     "@tonejs/midi": "^2.0.28",

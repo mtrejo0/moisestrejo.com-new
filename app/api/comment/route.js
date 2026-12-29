@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import connectToDatabase from "../../../lib/mongodb";
-import { Comment } from "../../../models/Comment";
+import { createComment, listComments } from "../../../lib/commentsDb";
 
 // List of words to filter out
 const badWords = [
@@ -37,10 +36,9 @@ const filterBadWords = (text) => {
   return filteredText;
 };
 
-export async function GET(request) {
+export async function GET() {
   try {
-    await connectToDatabase();
-    const comments = await Comment.find().sort({ timestamp: -1 });
+    const comments = await listComments();
 
     revalidatePath("/");
 
@@ -56,7 +54,6 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    await connectToDatabase();
     const { name, comment } = await request.json();
 
     if (!name || !comment) {
@@ -70,10 +67,11 @@ export async function POST(request) {
     const filteredName = filterBadWords(name);
     const filteredComment = filterBadWords(comment);
 
-    const newComment = await Comment.create({
+    const newComment = await createComment({
+      id: crypto.randomUUID(),
       name: filteredName,
       comment: filteredComment,
-      timestamp: new Date(),
+      timestamp: new Date().toISOString(),
     });
 
     revalidatePath("/");
