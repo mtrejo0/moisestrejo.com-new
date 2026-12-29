@@ -1,13 +1,13 @@
 import Tools from "./Tools";
 
 export const metadata = {
-  title: "Tools | Moises Trejo",
-  description: 
-    "A collection of useful web tools and utilities hosted directly on this site. Try out calculators, converters, generators and more.",
+  title: "Playground | Moises Trejo",
+  description:
+    "Interactive apps that run on this site — games, generators, utilities, and experiments. Separate from standalone Products hosted elsewhere.",
   openGraph: {
-    title: "Tools | Moises Trejo",
+    title: "Playground | Moises Trejo",
     description:
-      "A collection of useful web tools and utilities hosted directly on this site. Try out calculators, converters, generators and more.",
+      "Interactive apps that run on this site — games, generators, utilities, and experiments. Separate from standalone Products hosted elsewhere.",
   },
 };
 

@@ -1,61 +1,80 @@
-import { getP5ProjectUrl } from "../../lib/fetchP5Projects";
+import Link from "next/link";
+import {
+  formatP5ProjectDate,
+  getP5ArtPath,
+  projectDescription,
+} from "../../lib/fetchP5Projects";
 
 const P5Art = ({ projects = [] }) => {
-  const sorted = [...projects].sort(
-    (a, b) => new Date(b.date) - new Date(a.date)
-  );
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#667eea] to-[#764ba2] p-10">
-      <h1 className="text-white text-center text-5xl font-bold mb-10 drop-shadow-lg">
-        p5.js Projects
-      </h1>
-      <p className="text-white/90 text-center max-w-2xl mx-auto mb-10 text-sm">
-        Sketches are hosted on{" "}
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold text-gray-900 mb-3">P5.js Art</h1>
+      <p className="text-gray-600 mb-8 max-w-2xl leading-relaxed">
+        Interactive p5.js sketches I make in the browser: generative art, games,
+        simulations, and visual experiments. Each project opens on this site.
+        Source code lives on{" "}
         <a
           href="https://github.com/mtrejo0/p5"
-          className="underline hover:text-white"
+          className="text-blue-600 hover:text-blue-800 underline"
           target="_blank"
           rel="noopener noreferrer"
         >
-          github.com/mtrejo0/p5
-        </a>{" "}
-        and open on GitHub Pages. Static HTML sketches work in the browser;
-        anything that needed a live server may not.
+          GitHub
+        </a>
+        . For shipped apps, see{" "}
+        <Link href="/products" className="text-blue-600 hover:text-blue-800 underline">
+          Products
+        </Link>
+        . For smaller on-site tools, see{" "}
+        <Link href="/tools" className="text-blue-600 hover:text-blue-800 underline">
+          Playground
+        </Link>
+        .
       </p>
-      <div className="max-w-[1400px] mx-auto grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
-        {sorted.map((project) => {
-          const dateObj = new Date(project.date);
-          dateObj.setDate(dateObj.getDate() + 1);
-          const dateStr = dateObj.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          });
-          return (
-            <a
+
+      {projects.length === 0 ? (
+        <p className="text-gray-600">
+          The sketch list could not be loaded right now. Try again in a moment,
+          or browse the source on{" "}
+          <a
+            href="https://github.com/mtrejo0/p5"
+            className="text-blue-600 hover:text-blue-800 underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          .
+        </p>
+      ) : (
+        <div className="space-y-6">
+          {projects.map((project) => (
+            <article
               key={project.id}
-              href={getP5ProjectUrl(project.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-white rounded-xl p-6 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all no-underline"
+              className="bg-white rounded-xl shadow-md p-6"
             >
-              <div className="text-[#667eea] text-xl font-semibold mb-3 flex items-center gap-2">
-                {project.emoji && (
-                  <span className="text-2xl">{project.emoji}</span>
-                )}
-                <span>{project.name}</span>
+              <div className="flex justify-between items-start gap-4 mb-3">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  <Link
+                    href={getP5ArtPath(project.id)}
+                    className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200"
+                  >
+                    {project.emoji ? `${project.emoji} ` : ""}
+                    {project.name}
+                  </Link>
+                </h2>
+                <time
+                  dateTime={project.date}
+                  className="text-sm text-gray-500 whitespace-nowrap pt-1"
+                >
+                  {formatP5ProjectDate(project.date)}
+                </time>
               </div>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                {Array.isArray(project.description)
-                  ? project.description.join(" ")
-                  : project.description}
-              </p>
-              <p className="text-gray-400 text-xs mt-2">{dateStr}</p>
-            </a>
-          );
-        })}
-      </div>
+              <p className="text-gray-600">{projectDescription(project)}</p>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

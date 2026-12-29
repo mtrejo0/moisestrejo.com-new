@@ -1,8 +1,15 @@
 [
   {
-    "name": "Software Engineer - Catalog Enrichment Team @ Instacart",
-    "year": "May 2023 - Present",
+    "name": "Software Engineer II - Generated Content Team @ Instacart",
+    "year": "May 2023 - Present · Dallas, TX",
     "description": [
+      "Improved Instacart’s nutritional attribute coverage by 3% by designing and launching a reusable ingestion pipeline for large open-source datasets, enabling scalable integration of new sources and supporting Instacart’s health strategy.",
+      "Enabled $3.5M in sales by redesigning Product Variants storage from Snowflake to Postgres, allowing admins to test, verify, and launch experiments faster, to help unlock variant sales in new product categories.",
+      "Reduced shopper confusion and replacements by designing and executing a multi-phase deletion of invalid legacy items (50%+ error rate, $1.2M GMV H1 2025), improving catalog accuracy across top GMV retailers.",
+      "Increased brand-controlled attribute accuracy by expanding preferred source logic to 31 attributes, reducing Sales operational load, improving product trustworthiness, and extending self-service tools for brands.",
+      "Proactively improved system reliability by resolving 40+ high-priority on-call tasks each half, consistently the highest on my team, implementing sustainable fixes and preventing recurrence through codebase improvements.",
+      "Enhanced retailer flexibility and customer accuracy by introducing a retailer setting for size product variant control, preserving accurate variant display for retailers whose product variants generate $78M/month GMV.",
+      "Redesigned the ETL pipeline for Ads product data and created a dedicated Snowflake warehouse for this process, which improved cost measurement and reduced the risk of system incidents.",
       "Successfully migrated 13 DAGs to Airflow2, conducting parity testing before and after to ensure seamless functionality and improved monitoring, while deprecating outdated DAGs to streamline operations",
       "Created dashboards and runbooks for the Ads/Sales teams, allowing input of product IDs to investigate image sources, significantly improving data visibility and reducing troubleshooting time, addressing up to 30% of redundant tickets",
       "Managed 100+ priority updates by coordinating with technical account managers, measuring impacts, and obtaining approvals to ensure data accuracy and availability",
@@ -15,9 +22,12 @@
     "tags": ["work"]
   },
   {
-    "name": "Robotics UX Engineer, Researcher Designer @ Tutor Intelligence",
-    "year": "May 2022 - January 2023",
+    "name": "Software Engineer, Robotics UX Engineer, Researcher Designer @ Tutor Intelligence",
+    "year": "May 2022 - January 2023 · Boston, MA",
     "description": [
+      "Built a new customer portal in under three months enabling users to interact with robots, configure robot settings, start multiple job types, see job metrics, and get billing reports which led to a patent (ReactJS, Typescript, gRPC).",
+      "Refactored the live data labeling portal, resulting in a 4x increase in the number of robots a tutor can manage.",
+      "Conducted over ten user interviews to continuously improve user experiences with both user portals and the robots.",
       "Developed web application for factory workers to interact with robots, start jobs, view metrics, and billing",
       "Improved live data labeling portal to increase the number of robots a tutor can manage",
       "Conducted multiple user interviews for improving user experiences with the robots"
@@ -86,9 +96,11 @@
     "tags": ["work"]
   },
   {
-    "name": "Twitter SWE",
-    "year": "June 2021 - August 2021",
+    "name": "Twitter SWE - Software Engineer Intern",
+    "year": "June 2021 - August 2021 · Dallas, TX",
     "description": [
+      "Successfully integrated Zipkin tracing to sample the 200B daily SQL operations for data analysis in BigQuery.",
+      "Developed a scheduled job to calculate daily metrics for each graph/partition, powering a dashboard that identifies performance bottlenecks, analyzes trends, and optimizes partition and graph load.",
       "Introduced Zipkin tracing to sample live SQL operations and save them for access in BigQuery",
       "Developed scheduled job that finds how often each graph/partition are hit and the popular queries under each",
       "Built dashboard for engineers to identify pain points and trends in partition/graph load"
@@ -119,9 +131,12 @@
     "tags": ["work", "research"]
   },
   {
-    "name": "Facebook SWE ",
-    "year": "June 2020 - August 2020",
+    "name": "Facebook SWE - Software Engineer Intern",
+    "year": "June 2020 - August 2020 · Dallas, TX",
     "description": [
+      "Developed an internal tool for debugging and E2E + snapshot testing of the Messenger B2C chat plugin.",
+      "Built a class-based evaluator enabling companies and Facebook to manage site whitelisting and enforce privacy rules.",
+      "Revamped the plugin onboarding frontend, enabling businesses to easily add and customize new features.",
       "Created internal tool to load B2C chat plugin for debugging and E2E + snapshot testing",
       "Refactored existing web controller to use class-based evaluator for whitelisting and privacy rules",
       "Updated the on boarding flow for the chat plugin to allow businesses to add and customize newly introduced features"

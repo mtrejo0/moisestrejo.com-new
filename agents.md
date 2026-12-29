@@ -20,7 +20,7 @@ This repository is the personal website of **Moises Trejo**: a portfolio, produc
 | Area | Typical path | Notes |
 |------|----------------|-------|
 | Products (full list) | `app/products/` | Reads `public/information/externalApps.json`. |
-| Tools | `app/tools/` | External tool links and related UI. |
+| Playground (route `/tools`) | `app/tools/` | In-site interactive apps from `internalApps.json` (games, generators, experiments). Distinct from Products (standalone apps elsewhere) and P5 Art. |
 | Resume | `app/resume/` | Resume content and layout. |
 | Blog / Medium | `app/blog/` | Blog presentation. |
 | Poetry | `app/poetry/` | Poetry page. |

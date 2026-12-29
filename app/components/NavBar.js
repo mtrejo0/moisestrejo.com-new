@@ -9,7 +9,7 @@ const navItems = [
   { path: "/", label: "About" },
   { path: "/resume", label: "Resume" },
   { path: "/products", label: "Products" },
-  { path: "/tools", label: "Tools" },
+  { path: "/tools", label: "Playground" },
   { path: "/p5art", label: "P5 Art" },
   // { path: "/art", label: "Art" },
   { path: "/music", label: "Music" },

@@ -22,6 +22,7 @@ const geistMono = localFont({
 LogRocket.init("5ynwnu/moisestrejocom");
 
 export const metadata = {
+  metadataBase: new URL("https://www.moisestrejo.com"),
   title: "Moises Trejo",
   description:
     "MIT Software Engineer crafting innovative web applications. Specializing in full-stack development, data visualization, and AI-powered tools.",

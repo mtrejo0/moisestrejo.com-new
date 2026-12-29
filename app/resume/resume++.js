@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronDownIcon, ChevronUpIcon, ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon } from "lucide-react";
 
 const sections = [
   { name: "Work Experience", id: "work" },
@@ -44,7 +44,7 @@ export default function ResumePlusPlus() {
 
   if (loading)
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex justify-center items-center py-12">
         Loading...
       </div>
     );
@@ -52,7 +52,7 @@ export default function ResumePlusPlus() {
     return <div className="text-red-500 text-center">Error: {error}</div>;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="w-full">
       {sections.map((section) => (
         <Section
           key={section.id}
@@ -65,38 +65,23 @@ export default function ResumePlusPlus() {
 }
 
 function Section({ section, data }) {
-  const [isExpanded, setIsExpanded] = useState(true);
-
   if (!data) return null;
 
   return (
     <div className="mb-8">
-      <button
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="flex justify-between items-center w-full text-left text-2xl font-bold mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-        aria-expanded={isExpanded}
-      >
-        <span>{section.name}</span>
-        {isExpanded ? (
-          <ChevronUpIcon className="h-6 w-6" />
-        ) : (
-          <ChevronDownIcon className="h-6 w-6" />
-        )}
-      </button>
-      {isExpanded && (
-        <ul className="space-y-6">
-          {data.map((item, index) => (
-            <ResumeItem key={`${item.name}-${index}`} item={item} />
-          ))}
-        </ul>
-      )}
+      <h2 className="text-2xl font-bold mb-4 border-b-2 border-black pb-2">{section.name}</h2>
+      <ul className="space-y-6">
+        {data.map((item, index) => (
+          <ResumeItem key={`${item.name}-${index}`} item={item} />
+        ))}
+      </ul>
     </div>
   );
 }
 
 function ResumeItem({ item }) {
   return (
-    <li className="border-l-4 border-gray-200 pl-4 transition-all duration-300 hover:border-blue-500">
+    <li>
       <h3 className="text-xl font-semibold">{item.name}</h3>
       <p className="text-gray-600">{item.year}</p>
       {item.description && item.description.length > 0 && (

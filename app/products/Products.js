@@ -1,6 +1,5 @@
 'use client'
 
-import { ExternalLink } from 'lucide-react'
 import externalApps from "../../public/information/externalApps.json"
 
 const ExternalApp = ({ app }) => {
@@ -12,10 +11,9 @@ const ExternalApp = ({ app }) => {
             href={app.link}
             target="_blank"
             rel="noreferrer"
-            className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200 flex items-center"
+            className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200"
           >
             {app.name}
-            <ExternalLink className="ml-2 h-5 w-5" />
           </a>
         </h2>
         <span className="text-sm text-gray-500">
@@ -38,10 +36,9 @@ const ExternalApp = ({ app }) => {
           href={app.product_hunt}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 text-orange-500 hover:text-orange-700 underline transition-colors duration-200 flex items-center text-sm font-medium"
+          className="mt-2 text-orange-500 hover:text-orange-700 underline transition-colors duration-200 text-sm font-medium"
         >
           Product Hunt
-          <ExternalLink className="ml-1 h-4 w-4" />
         </a>
       ) : null}
     </div>
@@ -49,11 +46,22 @@ const ExternalApp = ({ app }) => {
 }
 
 const Apps = () => {
-  const sortedExternalApps = externalApps.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const sortedExternalApps = [...externalApps].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Products</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-3">Products</h1>
+      <p className="text-gray-600 mb-8 max-w-2xl leading-relaxed">
+        Standalone apps I&apos;ve built and shipped elsewhere — their own sites,
+        launches, and Product Hunt pages. For small interactive experiments that
+        run on this site, see{" "}
+        <a href="/tools" className="text-blue-600 hover:text-blue-800 underline">
+          Playground
+        </a>
+        .
+      </p>
       <div className="space-y-6">
         {sortedExternalApps.map((app, index) => (
           <ExternalApp key={index} app={app} />

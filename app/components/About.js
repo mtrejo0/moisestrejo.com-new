@@ -216,7 +216,7 @@ function PlaygroundLinks() {
       </p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <PlayLink href="/products" label="Products" />
-        <PlayLink href="/tools" label="Tools" />
+        <PlayLink href="/tools" label="Playground" />
         <PlayLink href="/p5art" label="P5.js Art" />
         <PlayLink href="/music" label="Music" />
         <PlayLink href="/resume" label="Resume" />

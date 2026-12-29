@@ -1,6 +1,5 @@
 'use client'
 
-import { ExternalLink } from 'lucide-react'
 import internalApps from "../../public/information/internalApps.json"
 
 const InternalApp = ({ app }) => {
@@ -12,10 +11,9 @@ const InternalApp = ({ app }) => {
             href={`/${app.id}`}
             target="_blank"
             rel="noreferrer"
-            className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200 flex items-center"
+            className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200"
           >
             {app.name}
-            <ExternalLink className="ml-2 h-5 w-5" />
           </a>
         </h2>
         <span className="text-sm text-gray-500">
@@ -32,11 +30,19 @@ const InternalApp = ({ app }) => {
 }
 
 const Tools = () => {
-  const sortedInternalApps = internalApps.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const sortedInternalApps = [...internalApps].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Tools</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-3">Playground</h1>
+      <p className="text-gray-600 mb-8 max-w-2xl leading-relaxed">
+        Small interactive apps that run on this site — games, generators,
+        utilities, and one-off experiments you can try in the browser. These
+        aren&apos;t standalone products (those live under Products); they&apos;re
+        built-in toys and tools hosted right here.
+      </p>
       <div className="space-y-6">
         {sortedInternalApps.map((app, index) => (
           <InternalApp key={index} app={app} />

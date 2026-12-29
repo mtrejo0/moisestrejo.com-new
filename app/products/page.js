@@ -2,10 +2,12 @@ import Products from "./Products";
 
 export const metadata = {
   title: "Products | Moises Trejo",
-  description: "A collection of web apps and tools I've built, including both external links and interactive demos you can try right here.",
+  description:
+    "Standalone apps I've built and shipped elsewhere — their own sites, launches, and Product Hunt pages.",
   openGraph: {
-    title: "Products | Moises Trejo", 
-    description: "A collection of web apps and tools I've built, including both external links and interactive demos you can try right here.",
+    title: "Products | Moises Trejo",
+    description:
+      "Standalone apps I've built and shipped elsewhere — their own sites, launches, and Product Hunt pages.",
   },
 };
 

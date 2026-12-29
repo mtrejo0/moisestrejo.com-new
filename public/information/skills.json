@@ -1,5 +1,39 @@
 [
   {
+    "name": "Typescript/JavaScript",
+    "description": [
+      "Programming: Typescript/JavaScript, Python, SQL, Ruby, Java, Scala, C++, C#, PHP"
+    ],
+    "tags": ["skills"]
+  },
+  {
+    "name": "SQL",
+    "description": ["Programming"],
+    "tags": ["skills"]
+  },
+  {
+    "name": "Ruby",
+    "description": ["Programming"],
+    "tags": ["skills"]
+  },
+  {
+    "name": "PHP",
+    "description": ["Programming"],
+    "tags": ["skills"]
+  },
+  {
+    "name": "Next.js, Snowflake, Airflow, Github, Cursor",
+    "description": [
+      "Software: React, Next.js, Snowflake, Airflow, AWS, GCP, Github, Cursor"
+    ],
+    "tags": ["skills"]
+  },
+  {
+    "name": "English (Native), Spanish (Native)",
+    "description": ["Languages"],
+    "tags": ["skills"]
+  },
+  {
     "name": "React.JS / Vue.JS / Angular.JS",
     "description": [
       "I have made over 20 front end applications using these JS frameworks. ~4 years of expereince. ~15000 lines of code."

@@ -7,7 +7,6 @@ import { Download, Loader2 } from "lucide-react";
 export default function Resume() {
   const [isIframeLoaded, setIsIframeLoaded] = useState(false);
   const [iframeError, setIframeError] = useState(false);
-  const [activeTab, setActiveTab] = useState("preview");
 
   const id = "17BKQrfpLi5IcTNLteQFf-x9ryXTra822";
   const preview = `https://drive.google.com/file/d/${id}/preview`;
@@ -39,56 +38,29 @@ export default function Resume() {
         </div>
 
         <div className="w-full max-w-3xl">
-          <div className="flex mb-4 border-b">
-            <button
-              className={`px-4 py-2 ${
-                activeTab === "preview"
-                  ? "border-b-2 border-blue-500 text-blue-600"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-              onClick={() => setActiveTab("preview")}
-            >
-              Preview
-            </button>
-            <button
-              className={`px-4 py-2 ${
-                activeTab === "interactive"
-                  ? "border-b-2 border-blue-500 text-blue-600"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-              onClick={() => setActiveTab("interactive")}
-            >
-              Interactive Version
-            </button>
+          <div className="relative w-full" style={{ paddingTop: "141.4%" }}>
+            {!isIframeLoaded && !iframeError && (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+              </div>
+            )}
+            {iframeError && (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-red-500">
+                Failed to load resume preview. Please try again later.
+              </div>
+            )}
+            <iframe
+              title="resume"
+              className={`absolute top-0 left-0 w-full h-full border-none ${isIframeLoaded ? "opacity-100" : "opacity-0"}`}
+              src={preview}
+              onLoad={() => setIsIframeLoaded(true)}
+              onError={() => setIframeError(true)}
+            />
           </div>
 
-          {activeTab === "preview" && (
-            <div className="relative w-full" style={{ paddingTop: "141.4%" }}>
-              {!isIframeLoaded && !iframeError && (
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-                  <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
-                </div>
-              )}
-              {iframeError && (
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-red-500">
-                  Failed to load resume preview. Please try again later.
-                </div>
-              )}
-              <iframe
-                title="resume"
-                className={`absolute top-0 left-0 w-full h-full border-none ${isIframeLoaded ? "opacity-100" : "opacity-0"}`}
-                src={preview}
-                onLoad={() => setIsIframeLoaded(true)}
-                onError={() => setIframeError(true)}
-              />
-            </div>
-          )}
-
-          {activeTab === "interactive" && (
-            <div className="mt-8">
-              <ResumePlusPlus />
-            </div>
-          )}
+          <div className="mt-10">
+            <ResumePlusPlus />
+          </div>
         </div>
       </div>
     </div>

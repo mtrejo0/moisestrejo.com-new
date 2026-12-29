@@ -1,8 +1,12 @@
 [
   {
     "name": "Massachusetts Institute of Technology",
-    "description": ["BS in Computer Science and Engineering, GPA: 4.6/5"],
-    "year": "Expected May 2022",
+    "description": [
+      "Bachelor of Science in Computer Science, GPA: 4.7/5.0",
+      "Cambridge, MA",
+      "BS in Computer Science and Engineering, GPA: 4.6/5"
+    ],
+    "year": "Aug 2018 - May 2022",
     "tags": ["education"],
     "icon": "logos/mit.png",
     "sub_items": [
