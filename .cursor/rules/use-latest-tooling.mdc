@@ -1,0 +1,14 @@
+---
+description: Prefer latest stable tooling and scaffolds for new apps and installs
+alwaysApply: true
+---
+
+# Use latest versions
+
+When creating **new** projects, scaffolds, or greenfield dependencies (for example `create-next-app`, major framework bumps, or a standalone repo split from this monolith):
+
+- Prefer **`@latest`** (or the current stable release) over pinning to an older major **only to match this repo**, unless the user explicitly asks for version parity.
+- Example: run `npx create-next-app@latest …` rather than `@14`.
+- For `npm install` / upgrades on new repos, default to **`package@latest`** for the framework and core libs unless constrained by compatibility the user stated.
+
+Existing production apps here may stay on pinned versions until an intentional migration; this rule mainly governs **new** work and **new** repos.

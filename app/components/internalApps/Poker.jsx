@@ -112,7 +112,7 @@ export default function Poker() {
   const canRaise = actions.find((action) => action.type === "raise");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
+    <div className="mx-auto max-w-5xl px-4 py-6">
       <h1 className="mb-2 text-3xl font-bold text-slate-800">Poker</h1>
       <p className="mb-6 text-slate-600">
         Heads-up Texas Hold&apos;em. You get two cards, then advice on whether to
@@ -127,6 +127,11 @@ export default function Poker() {
             Blinds 10/20 · You {match.playerStack} · Bot {match.botStack}
           </p>
         </div>
+        <p className="mb-4 text-sm text-emerald-100">
+          This hand you have bet {match.playerCommitted || 0}. Bot has bet{" "}
+          {match.botCommitted || 0}. On this street: you {match.playerBet || 0}, bot{" "}
+          {match.botBet || 0}.
+        </p>
 
         <div className="mb-5">
           <p className="mb-2 text-sm text-emerald-100">Bot</p>
@@ -247,42 +252,108 @@ export default function Poker() {
         )}
       </div>
 
-      {playerTurn && (
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <h2 className="text-xl font-bold text-slate-800">Advice</h2>
-          {thinking || !advice ? (
-            <p className="mt-2 text-slate-600">Sampling opponent cards and board runouts…</p>
-          ) : (
-            <div className="mt-3 space-y-3 text-slate-700">
-              <p className="text-lg font-semibold text-slate-900">{advice.headline}</p>
-              <p>
-                {advice.play
-                  ? "Play this hand."
-                  : "Do not play this hand."}{" "}
-                Hold&apos;em does not let you hit for another hole card.
-              </p>
-              <ul className="list-disc space-y-2 pl-5">
-                {advice.reasons.map((reason) => (
-                  <li key={reason}>{reason}</li>
-                ))}
-              </ul>
-              <div>
-                <h3 className="font-semibold text-slate-800">Action estimates</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5">
-                  {advice.alternatives.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-              <p className="text-sm text-slate-500">
-                The recommendation searches likely hidden cards and future board
-                cards, then picks the action with the best estimated chips. It is
-                not a guarantee.
-              </p>
-            </div>
+      {(playerTurn || (match.handLog || []).length > 0) && (
+        <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-start">
+          {playerTurn && (
+            <section className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h2 className="text-xl font-bold text-slate-800">Advice</h2>
+              {thinking || !advice ? (
+                <p className="mt-2 text-slate-600">Sampling opponent cards and board runouts…</p>
+              ) : (
+                <div className="mt-3 space-y-3 text-slate-700">
+                  <p className="text-lg font-semibold text-slate-900">{advice.headline}</p>
+                  <p>
+                    {advice.play
+                      ? "Play this hand."
+                      : "Do not play this hand."}{" "}
+                    Hold&apos;em does not let you hit for another hole card.
+                  </p>
+                  <ul className="list-disc space-y-2 pl-5">
+                    {advice.reasons.map((reason) => (
+                      <li key={reason}>{reason}</li>
+                    ))}
+                  </ul>
+                  <div>
+                    <h3 className="font-semibold text-slate-800">Action estimates</h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5">
+                      {advice.alternatives.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="text-sm text-slate-500">
+                    The steps below explain how this recommendation is chosen.
+                  </p>
+                </div>
+              )}
+            </section>
           )}
-        </section>
+
+          {(match.handLog || []).length > 0 && (
+            <section className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 className="text-xl font-bold text-slate-800">Hand log</h2>
+              <p className="mt-2 font-semibold text-slate-800">
+                Hand {match.handNumber}: you have bet {match.playerCommitted || 0}, bot
+                has bet {match.botCommitted || 0}.
+              </p>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-700">
+                {match.handLog.map((event, index) => (
+                  <li key={`current-${index}`}>{event.text}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+        </div>
       )}
+
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="text-xl font-bold text-slate-800">How the advice is chosen</h2>
+        <div className="mt-3 space-y-3 text-slate-700">
+          <p>
+            The bot&apos;s cards are hidden, so the advice does not search a perfect
+            game. It estimates chips for each legal action and recommends the
+            action with the best estimate.
+          </p>
+          <ol className="list-decimal space-y-3 pl-5">
+            <li>
+              It deals 700 random versions of the unseen cards: two cards for the
+              bot, plus any board cards that have not been dealt yet. Each time it
+              compares the best five-card hands. A win counts as 1, a tie counts as
+              one half, and a loss counts as 0. The average is your equity, the
+              chance you win against a random hand.
+            </li>
+            <li>
+              If you must call, it checks the price. Pot odds are the chips to call
+              divided by the pot plus those chips. Calling 10 into a pot of 30
+              needs about 25% equity to break even if no more betting happens.
+            </li>
+            <li>
+              Fold is scored as 0 chips. Check is scored as equity times the pot.
+              Call is scored as equity times the pot after the call, minus the
+              chips you put in. A bet or raise also uses a simple fold chance: a
+              bigger bet relative to the pot is treated as more likely to fold the
+              bot out, usually between 12% and 42%. If the bot folds, you win the
+              current pot. If the bot calls, the hand is scored as a showdown for
+              the larger pot.
+            </li>
+            <li>
+              The scored bet sizes match the buttons: half the pot, the full pot,
+              or a raise of about three quarters of the pot. The action estimates
+              are sorted from most chips to fewest, and the headline is the top
+              one. If that top action is a call that loses more than 1 chip and
+              equity is under 34%, the advice switches to fold.
+            </li>
+          </ol>
+          <p>
+            This leaves things out. It assumes a random opposing hand, and it does
+            not model later betting after a check or call. Hold&apos;em also never
+            lets you hit for another hole card. After the betting round, the next
+            board cards arrive and the advice is computed again. The bot uses a
+            shorter version of the same idea: a smaller equity sample, then fold,
+            call, check, or bet from that equity and the pot odds.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

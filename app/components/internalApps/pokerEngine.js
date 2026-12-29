@@ -460,6 +460,31 @@ export function advise(state, samples = 700) {
   };
 }
 
+function actorName(who) {
+  return who === "player" ? "You" : "Bot";
+}
+
+function logEvent(state, text, extra = {}) {
+  state.handLog = [...(state.handLog || []), { street: state.street || "preflop", text, ...extra }];
+}
+
+function addCommitted(state, who, amount) {
+  if (who === "player") state.playerCommitted = (state.playerCommitted || 0) + amount;
+  else state.botCommitted = (state.botCommitted || 0) + amount;
+}
+
+function finishHandLog(state) {
+  const entry = {
+    handNumber: state.handNumber,
+    events: state.handLog || [],
+    playerBet: state.playerCommitted || 0,
+    botBet: state.botCommitted || 0,
+    result: state.message,
+  };
+  const history = (state.handHistory || []).filter((hand) => hand.handNumber !== state.handNumber);
+  state.handHistory = [...history, entry];
+}
+
 function postBlind(state, who, amount) {
   const stackKey = who === "player" ? "playerStack" : "botStack";
   const betKey = who === "player" ? "playerBet" : "botBet";
@@ -467,6 +492,8 @@ function postBlind(state, who, amount) {
   state[stackKey] -= paid;
   state[betKey] += paid;
   state.currentBet = Math.max(state.currentBet, state[betKey]);
+  addCommitted(state, who, paid);
+  return paid;
 }
 
 export function createMatch() {
@@ -476,6 +503,10 @@ export function createMatch() {
     button: "player",
     handNumber: 0,
     phase: "idle",
+    handHistory: [],
+    handLog: [],
+    playerCommitted: 0,
+    botCommitted: 0,
     message: "Deal a hand to get two cards and advice.",
   };
 }
@@ -515,13 +546,25 @@ export function dealHand(match, random = Math.random) {
     acted: { player: false, bot: false },
     revealBot: false,
     winner: null,
+    handHistory: match.handHistory || [],
+    handLog: [],
+    playerCommitted: 0,
+    botCommitted: 0,
     message: "",
   };
 
   const small = button;
   const big = button === "player" ? "bot" : "player";
-  postBlind(state, small, SMALL_BLIND);
-  postBlind(state, big, BIG_BLIND);
+  const smallPaid = postBlind(state, small, SMALL_BLIND);
+  const bigPaid = postBlind(state, big, BIG_BLIND);
+  logEvent(
+    state,
+    `${actorName(small)} ${small === "player" ? "post" : "posts"} the small blind, ${smallPaid}.`,
+  );
+  logEvent(
+    state,
+    `${actorName(big)} ${big === "player" ? "post" : "posts"} the big blind, ${bigPaid}.`,
+  );
   state.toAct = button;
   state.message = "Preflop. You have two cards.";
   return maybeFinishStreet(state);
@@ -532,12 +575,16 @@ function returnUncalled(state) {
     const extra = state.playerBet - state.botBet;
     state.playerBet -= extra;
     state.playerStack += extra;
+    state.playerCommitted = Math.max(0, (state.playerCommitted || 0) - extra);
     state.currentBet = state.botBet;
+    logEvent(state, `Uncalled ${extra} returned to you.`);
   } else if (state.botBet > state.playerBet && state.playerStack === 0) {
     const extra = state.botBet - state.playerBet;
     state.botBet -= extra;
     state.botStack += extra;
+    state.botCommitted = Math.max(0, (state.botCommitted || 0) - extra);
     state.currentBet = state.playerBet;
+    logEvent(state, `Uncalled ${extra} returned to the bot.`);
   }
 }
 
@@ -562,7 +609,15 @@ function drawBoard(state, count) {
 }
 
 function showdown(state) {
-  const board = state.board.length === 5 ? state.board : drawBoard(state, 5 - state.board.length).board;
+  let board = state.board;
+  let nextCard = state.nextCard;
+  if (board.length < 5) {
+    const drawn = drawBoard(state, 5 - board.length);
+    const added = drawn.board.slice(board.length).map(cardLabel).join(" ");
+    board = drawn.board;
+    nextCard = drawn.nextCard;
+    logEvent(state, `Board runs out ${added}.`);
+  }
   const pot = state.pot + state.playerBet + state.botBet;
   const mine = evaluateHand(state.playerHole.concat(board));
   const theirs = evaluateHand(state.botHole.concat(board));
@@ -570,6 +625,7 @@ function showdown(state) {
   const next = {
     ...state,
     board,
+    nextCard,
     pot,
     playerBet: 0,
     botBet: 0,
@@ -597,6 +653,12 @@ function showdown(state) {
     next.message +=
       next.playerStack <= 0 ? " You are out of chips." : " The bot is out of chips.";
   }
+  logEvent(
+    next,
+    `Showdown. You have ${cardLabel(next.playerHole[0])} ${cardLabel(next.playerHole[1])}. Bot has ${cardLabel(next.botHole[0])} ${cardLabel(next.botHole[1])}.`,
+  );
+  logEvent(next, next.message);
+  finishHandLog(next);
   return next;
 }
 
@@ -621,6 +683,11 @@ function advanceStreet(state) {
   collected.street = streetName(collected.board.length);
   collected.toAct = collected.button === "player" ? "bot" : "player";
   collected.message = `${collected.street[0].toUpperCase()}${collected.street.slice(1)}.`;
+  const dealt = collected.board.slice(collected.board.length - add).map(cardLabel).join(" ");
+  logEvent(
+    collected,
+    `${collected.message} ${dealt}. Pot ${collected.pot}. You have bet ${collected.playerCommitted || 0}. Bot has bet ${collected.botCommitted || 0}.`,
+  );
 
   if (collected.playerStack === 0 || collected.botStack === 0) {
     return showdown(collected);
@@ -640,6 +707,8 @@ function pay(state, who, amount) {
   const paid = Math.min(amount, state[stackKey]);
   state[stackKey] -= paid;
   state[betKey] += paid;
+  addCommitted(state, who, paid);
+  return paid;
 }
 
 export function applyAction(current, action) {
@@ -650,6 +719,8 @@ export function applyAction(current, action) {
     playerHole: current.playerHole,
     botHole: current.botHole,
     board: current.board,
+    handLog: [...(current.handLog || [])],
+    handHistory: current.handHistory || [],
   };
   const who = state.toAct;
   const betKey = who === "player" ? "playerBet" : "botBet";
@@ -669,6 +740,9 @@ export function applyAction(current, action) {
     state.winner = who === "player" ? "bot" : "player";
     state.message =
       who === "player" ? `You fold. Bot wins ${pot}.` : `Bot folds. You win ${pot}.`;
+    logEvent(state, `${actorName(who)} ${who === "player" ? "fold" : "folds"}.`);
+    logEvent(state, state.message);
+    finishHandLog(state);
     return state;
   }
 
@@ -676,30 +750,44 @@ export function applyAction(current, action) {
     if (toCall > 0) return current;
     state.acted[who] = true;
     state.message = who === "player" ? "You check." : "Bot checks.";
+    logEvent(state, state.message);
   } else if (action.type === "call") {
-    pay(state, who, toCall);
+    const paid = pay(state, who, toCall);
     state.acted[who] = true;
+    const allIn = state[stackKey] === 0 ? " and is all-in" : "";
     state.message =
-      who === "player"
-        ? `You call ${Math.min(toCall, current[stackKey])}.`
-        : `Bot calls.`;
+      who === "player" ? `You call ${paid}${state.playerStack === 0 ? " and are all-in" : ""}.` : `Bot calls ${paid}${allIn}.`;
+    logEvent(
+      state,
+      `${state.message} Street bets: you ${state.playerBet}, bot ${state.botBet}.`,
+    );
   } else if (action.type === "bet" || action.type === "raise") {
     const target = action.amount;
     const need = target - state[betKey];
     if (need <= 0 || need > state[stackKey]) return current;
     const raiseBy = target - state.currentBet;
-    pay(state, who, need);
+    const paid = pay(state, who, need);
     if (raiseBy > 0) state.minRaise = Math.max(state.minRaise, raiseBy);
     state.currentBet = Math.max(state.currentBet, state[betKey]);
     state.acted = { player: false, bot: false };
     state.acted[who] = true;
     state.lastAggressor = who;
-    state.message =
-      who === "player"
-        ? `${action.type === "bet" ? "You bet" : "You raise to"} ${state[betKey]}.`
-        : action.type === "bet"
-          ? `Bot bets ${state[betKey]}.`
-          : `Bot raises to ${state[betKey]}.`;
+    const allIn = state[stackKey] === 0;
+    if (action.type === "bet") {
+      state.message =
+        who === "player"
+          ? `You bet ${paid}${allIn ? " and are all-in" : ""}.`
+          : `Bot bets ${paid}${allIn ? " and is all-in" : ""}.`;
+    } else {
+      state.message =
+        who === "player"
+          ? `You raise to ${state.playerBet}, adding ${paid}${allIn ? ", and are all-in" : ""}.`
+          : `Bot raises to ${state.botBet}, adding ${paid}${allIn ? ", and is all-in" : ""}.`;
+    }
+    logEvent(
+      state,
+      `${state.message} Street bets: you ${state.playerBet}, bot ${state.botBet}.`,
+    );
   } else {
     return current;
   }
