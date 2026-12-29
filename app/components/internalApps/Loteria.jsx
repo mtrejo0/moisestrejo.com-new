@@ -92,8 +92,7 @@ const Loteria = () => {
       <div className="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
         {board ? (
           <>
-            <div className="flex justify-between items-center mb-6">
-              <h1 className="text-2xl font-bold">Lotería</h1>
+            <div className="flex justify-end items-center mb-6">
               <button
                 onClick={handleNewBoard}
                 className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700"

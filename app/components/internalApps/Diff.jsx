@@ -23,8 +23,6 @@ const Diff = () => {
 
   return (
     <div className="flex flex-col items-center p-8">
-      <h2 className="text-3xl font-bold mb-8">Text Diff</h2>
-
       <div className="w-full flex gap-4">
         {/* First Text Input */}
         <div className="flex-1">

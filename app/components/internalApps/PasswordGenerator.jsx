@@ -36,8 +36,6 @@ const PasswordGenerator = () => {
 
   return (
     <div className="flex flex-col items-center p-8 bg-white">
-      <h2 className="text-3xl font-bold mb-8">Password Generator</h2>
-
       <div className="w-full max-w-md space-y-4">
         <div>
           <label className="block text-sm font-medium mb-2">

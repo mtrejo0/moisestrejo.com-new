@@ -85,8 +85,6 @@ const NameCountries = () => {
 
   return (
     <div className="flex flex-col items-center p-4 border border-gray-300 rounded-lg bg-white">
-      <h2 className="text-2xl font-bold mb-4">Name the Countries</h2>
-
       <form onSubmit={handleSubmit} className="mb-4">
         <input
           type="text"

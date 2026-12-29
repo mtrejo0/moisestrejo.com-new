@@ -89,7 +89,7 @@ export default function ContributionGrid() {
           marginBottom: "16px",
         }}
       >
-        <h1
+        <p
           style={{
             fontSize: "20px",
             fontWeight: "600",
@@ -97,7 +97,7 @@ export default function ContributionGrid() {
           }}
         >
           {contributions} contributions in the last year
-        </h1>
+        </p>
         <div
           style={{
             position: "relative",

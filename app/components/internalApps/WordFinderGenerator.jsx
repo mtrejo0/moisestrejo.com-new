@@ -133,7 +133,6 @@ const WordFinderGenerator = () => {
 
   return (
     <div className="flex flex-col items-center p-4 border border-gray-300 rounded-lg">
-      <h2 className="text-2xl font-bold mb-4">Word Finder Puzzle Generator</h2>
       <p className="mb-2">Enter a list of words separated by commas:</p>
       <textarea
         className="w-full md:w-1/2 p-2 mb-4 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"

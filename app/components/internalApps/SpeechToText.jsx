@@ -43,10 +43,6 @@ const SpeechToText = () => {
   return (
     <div className="flex flex-col items-center p-4 border border-gray-300 rounded-lg bg-white">
       <div className="space-y-4 w-full max-w-md">
-        <h2 className="text-xl font-bold text-center">
-          Speech to Text Converter
-        </h2>
-
         {!recognition && (
           <div className="text-red-500 text-center">
             Speech recognition is not supported in this browser.

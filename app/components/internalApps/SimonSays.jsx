@@ -117,8 +117,6 @@ const SimonSays = () => {
 
   return (
     <div className="flex flex-col items-center p-8">
-      <h2 className="text-3xl font-bold mb-8">Simon Says</h2>
-
       {gameOver ? (
         <div className="text-center mb-8">
           <h3 className="text-2xl text-red-600 mb-4">Game Over!</h3>

@@ -3,18 +3,11 @@ import {
   fetchP5Projects,
   getP5ArtPath,
 } from "../lib/fetchP5Projects";
+import internalApps from "../public/information/internalApps.json";
 
 const staticPaths = [
   "/",
-  "/randomNumbers",
-  "/wordFrequency",
-  "/wordFinderGenerator",
-  "/whatIfIInvested",
-  "/nameCountries",
-  "/taylorSwiftGuess",
-  "/lanaDelReyGuess",
-  "/speechToText",
-  "/magic8Ball",
+  "/tools",
   "/fit-check",
   "/grassroots",
   "/goals",
@@ -31,7 +24,6 @@ const staticPaths = [
   "/relax",
   "/checkin",
   "/bjjVis",
-  "/ur",
   "/ghg",
   "/billboard",
   "/spanish",
@@ -51,18 +43,18 @@ const staticPaths = [
   "/art",
   "/blog",
   "/contact",
-  "/apps/imageEditor",
-  "/apps/consejos",
 ];
 
 export default async function sitemap() {
   const projects = await fetchP5Projects();
+  const playgroundPaths = internalApps.map((app) => `/${app.id}`);
+  const paths = [...new Set([...staticPaths, ...playgroundPaths])];
 
   return [
-    ...staticPaths.map((path) => ({
+    ...paths.map((path) => ({
       url: `${SITE_URL}${path === "/" ? "" : path}`,
       changeFrequency: path === "/" ? "weekly" : "monthly",
-      priority: path === "/" ? 1 : 0.8,
+      priority: path === "/" ? 1 : path === "/tools" ? 0.9 : 0.8,
     })),
     ...projects.map((project) => ({
       url: `${SITE_URL}${getP5ArtPath(project.id)}`,

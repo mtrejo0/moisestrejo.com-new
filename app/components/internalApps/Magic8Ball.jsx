@@ -43,8 +43,6 @@ const Magic8Ball = () => {
 
   return (
     <div className="flex flex-col items-center p-8">
-      <h2 className="text-3xl font-bold mb-8">Magic 8 Ball</h2>
-
       <div
         className={`w-80 h-80 rounded-full bg-black flex items-center justify-center cursor-pointer transition-transform ${
           isShaking ? "animate-shake" : "hover:scale-105"

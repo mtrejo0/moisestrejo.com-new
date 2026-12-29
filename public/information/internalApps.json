@@ -1,5 +1,13 @@
 [
   {
+    "name": "Poker",
+    "description": "Play heads-up Texas Hold'em and get advice on whether to fold, check, call, bet, or raise.",
+    "id": "poker",
+    "type": "internal",
+    "component": "Poker",
+    "date": "2026-12-29"
+  },
+  {
     "name": "Connect Four",
     "description": "Play Connect Four with a most-optimal-move assistant for either player.",
     "id": "connectFour",
@@ -9,7 +17,7 @@
   },
   {
     "name": "Random Number Generator",
-    "description": "Generates random numbers!",
+    "description": "Generate random whole numbers between a minimum and maximum value, and choose how many numbers to create.",
     "id": "randomNumbers",
     "type": "internal",
     "component": "RandomNumbers",
@@ -17,7 +25,7 @@
   },
   {
     "name": "Word Frequency",
-    "description": "Find the frequency of words in your text!",
+    "description": "Paste text to count the words and see how often each word appears.",
     "id": "wordFrequency",
     "type": "internal",
     "component": "WordFrequency",
@@ -25,7 +33,7 @@
   },
   {
     "name": "Word Finder Puzzle Generator",
-    "description": "Generate word finder puzzles!",
+    "description": "Enter words separated by commas to generate a word finder puzzle and download it as a PDF.",
     "id": "wordFinderGenerator",
     "type": "internal",
     "component": "WordFinderGenerator",
@@ -81,7 +89,7 @@
   },
   {
     "name": "Image Editor",
-    "description": "Edit your images with filters like brightness, contrast, saturation and more!",
+    "description": "Edit an image in the browser with filters such as brightness, contrast, and saturation.",
     "id": "imageEditor",
     "type": "internal",
     "component": "ImageEditor",
@@ -153,7 +161,7 @@
   },
   {
     "name": "Daily Budget",
-    "description": "Calculate your daily budget based on salary and tax rate using the 50/30/20 rule",
+    "description": "Calculate a daily budget from salary and tax rate using the 50/30/20 rule.",
     "id": "dailyBudget",
     "type": "internal",
     "component": "DailyBudget",
@@ -177,7 +185,7 @@
   },
   {
     "name": "Sudoku Generator",
-    "description": "Generate and solve Sudoku puzzles of varying difficulty levels!",
+    "description": "Generate a Sudoku puzzle at easy, medium, or hard difficulty and download it as a PDF.",
     "id": "sudoku",
     "type": "internal",
     "component": "Sudoku",
@@ -185,7 +193,7 @@
   },
   {
     "name": "JSON Beautifier",
-    "description": "Format and beautify JSON data with proper indentation and syntax highlighting!",
+    "description": "Paste JSON to format it with indentation, or see the syntax error if it cannot be parsed.",
     "id": "json", 
     "type": "internal",
     "component": "JSONBeautify",
@@ -193,7 +201,7 @@
   },
   {
     "name": "Text Diff Viewer",
-    "description": "Compare two texts and see the differences highlighted!",
+    "description": "Paste two texts and see the word differences highlighted.",
     "id": "diff",
     "type": "internal",
     "component": "Diff",
@@ -201,7 +209,7 @@
   },
   {
     "name": "Password Generator",
-    "description": "Generate secure passwords with customizable options for length and character types",
+    "description": "Generate a password and choose the length and whether to include uppercase letters, lowercase letters, numbers, and symbols.",
     "id": "password", 
     "type": "internal",
     "component": "PasswordGenerator",
@@ -265,7 +273,7 @@
   },
   {
     "name": "Bad Volume UI",
-    "description": "My stab at making a bad UI experience",
+    "description": "A volume control experiment with an intentionally awkward interface.",
     "id": "badVolume",
     "type": "internal",
     "component": "BadVolume",
@@ -273,7 +281,7 @@
   },
   {
     "name": "UR Dice",
-    "description": "Roll the dice in a game of UR!",
+    "description": "Roll four binary dice for the Royal Game of Ur and see the total.",
     "id": "ur",
     "type": "internal",
     "component": "UrDice",
@@ -289,7 +297,7 @@
   },
   {
     "name": "Code Fake",
-    "description": "Pretend like youre writing some cool code, hacking into the main frame, and saving the world",
+    "description": "A fake coding screen for pretending to write code.",
     "id": "codeFake",
     "type": "internal",
     "component": "CodeFake",
@@ -297,7 +305,7 @@
   },
   {
     "name": "GPT Skin",
-    "description": "Add your open api key and use this new skin!",
+    "description": "Enter an OpenAI API key and chat using a simple GPT interface in the browser.",
     "id": "gptSkin",
     "type": "internal",
     "component": "GPTSkin",
@@ -305,7 +313,7 @@
   },
   {
     "name": "Tier List",
-    "description": "Put each item in a tier!",
+    "description": "Upload images and drag them into ranked tiers to make a tier list.",
     "id": "tierList",
     "type": "internal",
     "component": "TierApp",

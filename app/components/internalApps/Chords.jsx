@@ -81,8 +81,6 @@ const Chords = () => {
 
   return (
     <div className="flex flex-col items-center p-8 max-w-2xl mx-auto">
-      <h2 className="text-3xl font-bold mb-8">Chord Progression to MIDI</h2>
-      
       <div className="w-full space-y-6">
         <div className="flex flex-col gap-2 mb-4">
           <label className="flex items-center">

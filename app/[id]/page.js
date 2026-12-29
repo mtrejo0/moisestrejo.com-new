@@ -1,15 +1,57 @@
 import { notFound, redirect } from "next/navigation";
-import { Metadata } from "next";
 import dynamic from "next/dynamic";
-import Head from 'next/head'
+import Link from "next/link";
 
 import links from "../../public/information/links.json";
 import externalApps from "../../public/information/externalApps.json";
 import internalApps from "../../public/information/internalApps.json";
 import {
+  SITE_URL,
   fetchP5Projects,
   getP5ProjectUrl,
 } from "../../lib/fetchP5Projects";
+
+const appsWithOwnHeading = new Set([
+  "ConnectFour",
+  "Poker",
+  "ScreenTooHigh",
+  "UrDice",
+  "Slots",
+  "CollegeChecklist",
+  "FaceScorer",
+  "PushupCountVsFollowers",
+  "Sudoku",
+  "Multiplication",
+  "ThanksgivingRecipe",
+  "Modle",
+  "IsPrime",
+  "DailyBudget",
+  "Collatz",
+]);
+
+function playgroundAppMetadata(app) {
+  const title = `${app.name} | Moises Trejo`;
+  const url = `${SITE_URL}/${app.id}`;
+  return {
+    title,
+    description: app.description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description: app.description,
+      url,
+      type: "website",
+      siteName: "Moises Trejo",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description: app.description,
+    },
+  };
+}
 
 // Generate static paths for all known routes
 export async function generateStaticParams() {
@@ -38,14 +80,7 @@ export async function generateMetadata({ params }) {
   const p5Project = p5jsProjects.find((project) => project.id.toLowerCase() === lowerId);
 
   if (internalApp) {
-    return {
-      title: internalApp.name,
-      description: internalApp.description,
-      openGraph: {
-        title: internalApp.name,
-        description: internalApp.description,
-      },
-    };
+    return playgroundAppMetadata(internalApp);
   }
 
   if (externalApp) {
@@ -141,16 +176,54 @@ export default async function Page({ params }) {
       () => import(`../components/internalApps/${internalApp.component}.jsx`),
       { ssr: true },
     );
+    const pageUrl = `${SITE_URL}/${internalApp.id}`;
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: internalApp.name,
+      description: internalApp.description,
+      url: pageUrl,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      author: {
+        "@type": "Person",
+        name: "Moises Trejo",
+        url: SITE_URL,
+      },
+      isPartOf: {
+        "@type": "WebSite",
+        name: "Moises Trejo",
+        url: SITE_URL,
+      },
+    };
+    const showHeading = !appsWithOwnHeading.has(internalApp.component);
+
     return (
       <>
-        <Head>
-          <title>{internalApp.name}</title>
-          <meta name="description" content={internalApp.description} />
-          <meta property="og:title" content={internalApp.name} />
-          <meta property="og:description" content={internalApp.description} />
-          <meta name="twitter:title" content={internalApp.name} />
-          <meta name="twitter:description" content={internalApp.description} />
-        </Head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <div className="max-w-3xl mx-auto px-4 pt-6">
+          {showHeading ? (
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              {internalApp.name}
+            </h1>
+          ) : null}
+          <p className="text-gray-600 leading-relaxed">{internalApp.description}</p>
+          <p className="mt-2 text-sm">
+            <Link href="/tools" className="text-blue-600 hover:text-blue-800 underline">
+              Playground
+            </Link>
+          </p>
+        </div>
         <DynamicComponent />
       </>
     );

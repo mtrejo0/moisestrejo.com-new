@@ -130,9 +130,6 @@ const WhichZodiacAreYou = () => {
     <div className="max-w-2xl mx-auto p-6 bg-white shadow-md rounded-lg">
       {!result ? (
         <>
-          <h1 className="text-2xl font-bold mb-6 text-center">
-            Which Zodiac Sign Are You?
-          </h1>
           <div className="mb-8">
             <h2 className="text-xl mb-4">
               Question {currentQuestion + 1} of {questions.length}

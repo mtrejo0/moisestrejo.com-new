@@ -25,8 +25,6 @@ const JSONBeautify = () => {
 
   return (
     <div className="flex flex-col items-center p-8">
-      <h2 className="text-3xl font-bold mb-8">JSON Beautifier</h2>
-
       <div className="w-full flex gap-4">
         {/* Input Section */}
         <div className="flex-1">
