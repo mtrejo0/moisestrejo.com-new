@@ -56,7 +56,7 @@ export async function POST(request) {
   try {
     const { name, comment } = await request.json();
 
-    if (!name || !comment) {
+    if (!name?.trim() || !comment?.trim()) {
       return NextResponse.json(
         { error: "Name and comment are required" },
         { status: 400 },
@@ -69,8 +69,8 @@ export async function POST(request) {
 
     const newComment = await createComment({
       id: crypto.randomUUID(),
-      name: filteredName,
-      comment: filteredComment,
+      name: filteredName.trim(),
+      comment: filteredComment.trim(),
       timestamp: new Date().toISOString(),
     });
 

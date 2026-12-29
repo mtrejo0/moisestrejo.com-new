@@ -10,6 +10,7 @@ const Comments = () => {
   const [name, setName] = useState("")
   const [comment, setComment] = useState("")
   const [error, setError] = useState("")
+  const [nameError, setNameError] = useState("")
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showSuccessMessage, setShowSuccessMessage] = useState(false)
@@ -33,16 +34,19 @@ const Comments = () => {
     e.preventDefault()
 
     if (!name.trim()) {
-      setError("Name is required")
+      setNameError("Name is required")
+      setError("")
       return
     }
 
     if (!comment.trim()) {
+      setNameError("")
       setError("Comment text is required")
       return
     }
 
     setIsSubmitting(true)
+    setNameError("")
     setError("")
 
     try {
@@ -54,6 +58,7 @@ const Comments = () => {
       if (response.status === 201) {
         setName("")
         setComment("")
+        setNameError("")
         setError("")
         fetchComments()
         setShowSuccessMessage(true)
@@ -103,21 +108,44 @@ const Comments = () => {
         </AnimatePresence>
 
         {/* Comment Form */}
-        <form onSubmit={handleSubmit} className="mb-8 space-y-3">
-          <input
-            type="text"
-            id="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Name"
-            className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:border-gray-400"
-            required
-          />
+        <form onSubmit={handleSubmit} className="mb-8 space-y-3" noValidate>
+          <div>
+            <label htmlFor="name" className="mb-1 block text-sm font-medium text-gray-900">
+              Name <span className="text-red-600" aria-hidden="true">*</span>
+              <span className="sr-only">required</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value)
+                if (e.target.value.trim()) setNameError("")
+              }}
+              placeholder="Your name"
+              autoComplete="name"
+              aria-required="true"
+              aria-invalid={nameError ? "true" : "false"}
+              aria-describedby="name-required"
+              className={`w-full p-2 border rounded-md focus:outline-none ${
+                nameError ? "border-red-500 focus:border-red-500" : "border-gray-300 focus:border-gray-400"
+              }`}
+              required
+            />
+            <p
+              id="name-required"
+              className={`mt-1 text-sm ${nameError ? "text-red-600" : "text-gray-500"}`}
+            >
+              {nameError || "Name is required"}
+            </p>
+          </div>
           <textarea
             id="comment"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add a comment..."
+            aria-required="true"
             className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-gray-400 resize-none"
             rows={3}
             required
