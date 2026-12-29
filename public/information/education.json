@@ -66,14 +66,23 @@
           {
             "name": "Class Website",
             "link": "https://hcie.csail.mit.edu/classes/2021-fall-6810/6810-engineering-interactive-technologies.html"
-          },
-          {
-            "name": "Final Project Demo",
-            "link": "https://www.youtube.com/watch?v=dfSvAIP3gSA"
           }
         ],
         "year": "Fall 2021",
-        "tags": ["education", "research"]
+        "tags": ["education", "research"],
+        "sub_items": [
+          {
+            "name": "Final Project Demo",
+            "year": "Fall 2021",
+            "links": [
+              {
+                "name": "Final Project Demo",
+                "link": "https://www.youtube.com/watch?v=dfSvAIP3gSA"
+              }
+            ],
+            "tags": ["education", "research"]
+          }
+        ]
       },
       {
         "name": "15.359/6.901 - Engineering Innovation: Moving Ideas to Impact",
@@ -163,7 +172,41 @@
           }
         ],
         "year": "Spring 2021",
-        "tags": ["education", "research"]
+        "tags": ["education", "research"],
+        "sub_items": [
+          {
+            "name": "Decompiling Data Visualizations from Images - 6.859 Final Project",
+            "description": [
+              "Abstract: Creating static visualizations is a lossy process, a user’s codeand data is compiled in the form of a static image.  Theseimages are the default form of data visualizations, and areubiquitous across both social media and academia. As visual-ization researchers, this lossy compilation into images makesit very challenging to experiment and tweak with design deci-sions of the original author. In this work, we present a noveldeep-learning based algorithm that candecompilean imagevisualization, allowing researchers to easily edit and inspectits visual design. Our method and domain-specific languageis more general than previous approaches and is extensible tomore types of data visualizations without the need for expert-tuned heuristics."
+            ],
+            "links": [
+              {
+                "name": "Decompiling Data Visualizations from Images PDF",
+                "link": "https://drive.google.com/file/d/1fWRGP0TCktx1DLG7bcBXkLL1l4UyupfZ/view?usp=sharing"
+              },
+              {
+                "name": "Demo",
+                "link": "https://www.youtube.com/watch?v=JmG8-sZFIbM"
+              }
+            ],
+            "year": "Spring 2021",
+            "tags": ["research", "projects"]
+          },
+          {
+            "name": "The Indian poor* - 6.894 Project",
+            "year": "Spring 2021",
+            "description": [
+              "Data visualization to show the complex expenditure patterns of the extremely poor in India. We compare your guesses for how they spend to reality."
+            ],
+            "links": [
+              {
+                "name": "Demo",
+                "link": "https://6859-sp21.github.io/a4-akshit-lucas-moises/"
+              }
+            ],
+            "tags": ["projects"]
+          }
+        ]
       },
       {
         "name": "18.065 - Matrix Methods in Data Analysis & Signal Processing - Graduate",
@@ -171,7 +214,27 @@
           "Provides design-focused instruction on how to build software applications. Design topics include classic human-computer interaction (HCI) design tactics (need finding, heuristic evaluation, prototyping, user testing), conceptual design (modeling and evaluating constituent concepts), abstract data modeling, and visual design. Implementation topics include functional programming in Javascript, reactive front-ends, web services, and databases. Students work in teams on term-long projects in which they construct applications of social value."
         ],
         "year": "Spring 2021",
-        "tags": ["education", "research"]
+        "tags": ["education", "research"],
+        "sub_items": [
+          {
+            "name": "Who’s That Pokemon? - 6.859 Final Project",
+            "description": [
+              "Abstract: Recent research in machine learning and image processing has pro-duced convolutional neural network (CNN) architectures that may betrained on regression tasks to predict continuous values, rather than just classification. In this paper, we explore applying regression CNNs to pre-dict the base fighting statistics (stats) of Pokemon using only an image of the Pokemon. Our CNN is shown to outperform random guessing or strategic guessing of stats. As a fun exercise, we also created a website that allows users to upload their own images to see what their stats would be using the trained CNNs."
+            ],
+            "links": [
+              {
+                "name": "Who’s That Pokemon? PDF",
+                "link": "https://drive.google.com/file/d/192ObTkvq8h8qRylK-1Hqqx2P2cIIAcrZ/view?usp=sharing"
+              },
+              {
+                "name": "Demo",
+                "link": "https://www.youtube.com/watch?v=J20-to4ZOPc"
+              }
+            ],
+            "year": "Spring 2021",
+            "tags": ["research", "projects"]
+          }
+        ]
       },
       {
         "name": "6.170 - Software Studio",
@@ -179,7 +242,23 @@
           "Provides design-focused instruction on how to build software applications. Design topics include classic human-computer interaction (HCI) design tactics (need finding, heuristic evaluation, prototyping, user testing), conceptual design (modeling and evaluating constituent concepts), abstract data modeling, and visual design. Implementation topics include functional programming in Javascript, reactive front-ends, web services, and databases. Students work in teams on term-long projects in which they construct applications of social value."
         ],
         "year": "Fall 2020",
-        "tags": ["education"]
+        "tags": ["education"],
+        "sub_items": [
+          {
+            "name": "Vaccine Finder - 6.170 Final Project",
+            "year": "Fall 2020",
+            "description": [
+              "Vaccine finder allows users to find vaccine locations near them, create an account, save personal vaccines, and learn about public health"
+            ],
+            "links": [
+              {
+                "name": "Github",
+                "link": "https://github.com/6170-fa20/final-project-bowlers"
+              }
+            ],
+            "tags": ["projects"]
+          }
+        ]
       },
       {
         "name": "6.033 - Computer Systems Engineering",
@@ -243,7 +322,23 @@
           "Introduction to embedded systems in the context of connected devices, wearables and the \"Internet of Things\" (IoT). Topics include microcontrollers, energy utilization, algorithmic efficiency, interfacing with sensors, networking, cryptography, and local versus distributed computation. Students design, make, and program an internet-connected wearable or handheld device. In final project, student teams design and demo their own cloud-connected IoT system. Enrollment limited; preference to first- and second-year students."
         ],
         "year": "Spring 2019",
-        "tags": ["education"]
+        "tags": ["education"],
+        "sub_items": [
+          {
+            "name": "IOT Lazer Tag - 6.08 Final Project",
+            "description": [
+              "Our Lazer tag is a variation of the regular laser tag game with the addition of a smartphone application and wifi connectedness within the game. Players start off in any location and ready up using their custom vest and gun hardware and get put into a game. In the app every player can see the locations of all the players anonymously to choose where or who to target next. The application also has all the game values for each player like lives and bullets to have an accurate representation of the game. The way for a player to win is to be the last man standing."
+            ],
+            "year": "Spring 2019",
+            "links": [
+              {
+                "name": "Github",
+                "link": "https://github.com/mtrejo0/LaserTag"
+              }
+            ],
+            "tags": ["projects"]
+          }
+        ]
       },
       {
         "name": "6.UAT - Oral Communication",
@@ -305,41 +400,5 @@
     "description": ["I loved High School"],
     "icon": "logos/sem.jpg",
     "tags": ["education"]
-  },
-  {
-    "name": "Decompiling Data Visualizations from Images - 6.859 Final Project",
-    "description": [
-      "Abstract: Creating static visualizations is a lossy process, a user’s codeand data is compiled in the form of a static image.  Theseimages are the default form of data visualizations, and areubiquitous across both social media and academia. As visual-ization researchers, this lossy compilation into images makesit very challenging to experiment and tweak with design deci-sions of the original author. In this work, we present a noveldeep-learning based algorithm that candecompilean imagevisualization, allowing researchers to easily edit and inspectits visual design. Our method and domain-specific languageis more general than previous approaches and is extensible tomore types of data visualizations without the need for expert-tuned heuristics."
-    ],
-    "links": [
-      {
-        "name": "Decompiling Data Visualizations from Images PDF",
-        "link": "https://drive.google.com/file/d/1fWRGP0TCktx1DLG7bcBXkLL1l4UyupfZ/view?usp=sharing"
-      },
-      {
-        "name": "Demo",
-        "link": "https://www.youtube.com/watch?v=JmG8-sZFIbM"
-      }
-    ],
-    "year": "Spring 2021",
-    "tags": ["research", "projects"]
-  },
-  {
-    "name": "Who’s That Pokemon? - 6.859 Final Project",
-    "description": [
-      "Abstract: Recent research in machine learning and image processing has pro-duced convolutional neural network (CNN) architectures that may betrained on regression tasks to predict continuous values, rather than just classification. In this paper, we explore applying regression CNNs to pre-dict the base fighting statistics (stats) of Pokemon using only an image of the Pokemon. Our CNN is shown to outperform random guessing or strategic guessing of stats. As a fun exercise, we also created a website that allows users to upload their own images to see what their stats would be using the trained CNNs."
-    ],
-    "links": [
-      {
-        "name": "Who’s That Pokemon? PDF",
-        "link": "https://drive.google.com/file/d/192ObTkvq8h8qRylK-1Hqqx2P2cIIAcrZ/view?usp=sharing"
-      },
-      {
-        "name": "Demo",
-        "link": "https://www.youtube.com/watch?v=J20-to4ZOPc"
-      }
-    ],
-    "year": "Spring 2021",
-    "tags": ["research", "projects"]
   }
 ]

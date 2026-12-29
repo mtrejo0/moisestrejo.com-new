@@ -7,7 +7,6 @@ import { ExternalLinkIcon } from "lucide-react";
 const sections = [
   { name: "Work Experience", id: "work" },
   { name: "Education", id: "education" },
-  { name: "Projects", id: "projects" },
   { name: "Leadership", id: "leadership" },
   { name: "Skills", id: "skills" },
   { name: "Awards & Honors", id: "awards" },
@@ -79,9 +78,9 @@ function Section({ section, data }) {
   );
 }
 
-function ResumeItem({ item }) {
+function ResumeItem({ item, nested = false }) {
   return (
-    <li>
+    <li className={nested ? "border-l-2 border-black pl-4" : undefined}>
       <h3 className="text-xl font-semibold">{item.name}</h3>
       <p className="text-gray-600">{item.year}</p>
       {item.description && item.description.length > 0 && (
@@ -115,7 +114,11 @@ function ResumeItem({ item }) {
       {item.sub_items && item.sub_items.length > 0 && (
         <ul className="mt-4 space-y-4">
           {item.sub_items.map((subItem, index) => (
-            <ResumeItem key={`${subItem.name}-${index}`} item={subItem} />
+            <ResumeItem
+              key={`${subItem.name}-${index}`}
+              item={subItem}
+              nested
+            />
           ))}
         </ul>
       )}

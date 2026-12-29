@@ -1,5 +1,24 @@
 [
   {
+    "name": "MIT News Article: Spoken-word collaboration shows off the MIT community’s musical talents",
+    "year": "Fall 2023",
+    "tags": ["press"],
+    "description": [
+      "MIT News covered MITverses, a spoken-word compilation from the MIT community. My electronic dance track is on it."
+    ],
+    "links": [
+      {
+        "name": "Article",
+        "link": "https://alum.mit.edu/slice/spoken-word-collaboration-shows-mit-communitys-musical-talents"
+      },
+      {
+        "name": "MIT News",
+        "link": "https://news.mit.edu/2023/spoken-word-collaboration-shows-mit-community-musical-talents-1113"
+      }
+    ],
+    "img": "https://news.mit.edu/sites/default/files/images/202311/MIT-Verses-01.jpg"
+  },
+  {
     "name": "Instacrt Sazón Shoutout on LinkedIn",
     "year": "Winter 2023",
     "tags": ["press"],
