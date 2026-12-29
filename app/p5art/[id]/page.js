@@ -124,7 +124,7 @@ const Page = async ({ params }) => {
         src={sketchUrl}
         className="w-full h-[75vh] rounded-xl border border-gray-200 bg-black"
         title={project.name || "P5.js Project"}
-        allow="autoplay; fullscreen; camera; microphone"
+        allow="autoplay; fullscreen; pointer-lock; camera; microphone"
       />
     </div>
   );
