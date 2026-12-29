@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { createComment, listComments } from "../../../lib/commentsDb";
+import { COMMENT_LIMIT, createComment, listComments, recentCommentCount } from "../../../lib/commentsDb";
+import { clientIp, readVisitor, withVisitorCookie } from "../../../lib/guestbookVisitor";
 
 // List of words to filter out
 const badWords = [
@@ -36,13 +37,15 @@ const filterBadWords = (text) => {
   return filteredText;
 };
 
-export async function GET() {
+export async function GET(request) {
+  const visitor = readVisitor(request);
+
   try {
-    const comments = await listComments();
+    const comments = await listComments(visitor.visitorId, clientIp(request));
 
     revalidatePath("/");
 
-    return NextResponse.json(comments);
+    return withVisitorCookie(NextResponse.json(comments), visitor);
   } catch (error) {
     console.error("Error fetching comments:", error);
     return NextResponse.json(
@@ -53,13 +56,30 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  const visitor = readVisitor(request);
+  const ip = clientIp(request);
+
   try {
     const { name, comment } = await request.json();
 
     if (!name?.trim() || !comment?.trim()) {
-      return NextResponse.json(
-        { error: "Name and comment are required" },
-        { status: 400 },
+      return withVisitorCookie(
+        NextResponse.json(
+          { error: "Name and comment are required" },
+          { status: 400 },
+        ),
+        visitor,
+      );
+    }
+
+    const recent = await recentCommentCount(visitor.visitorId, ip);
+    if (recent >= COMMENT_LIMIT) {
+      return withVisitorCookie(
+        NextResponse.json(
+          { error: "You can post 3 comments an hour. Try again later." },
+          { status: 429 },
+        ),
+        visitor,
       );
     }
 
@@ -72,11 +92,13 @@ export async function POST(request) {
       name: filteredName.trim(),
       comment: filteredComment.trim(),
       timestamp: new Date().toISOString(),
+      visitorId: visitor.visitorId,
+      ip,
     });
 
     revalidatePath("/");
 
-    return NextResponse.json(newComment, { status: 201 });
+    return withVisitorCookie(NextResponse.json(newComment, { status: 201 }), visitor);
   } catch (error) {
     console.error("Error creating comment:", error);
     return NextResponse.json(

@@ -21,7 +21,7 @@ const Comments = () => {
 
   const fetchComments = async () => {
     try {
-      const response = await axios.get("/api/comment")
+      const response = await axios.get("/api/comment", { withCredentials: true })
       setComments(response.data)
     } catch (error) {
       console.error("Error fetching comments:", error)
@@ -50,10 +50,14 @@ const Comments = () => {
     setError("")
 
     try {
-      const response = await axios.post("/api/comment", {
-        name: name.trim(),
-        comment: comment.trim(),
-      })
+      const response = await axios.post(
+        "/api/comment",
+        {
+          name: name.trim(),
+          comment: comment.trim(),
+        },
+        { withCredentials: true },
+      )
 
       if (response.status === 201) {
         setName("")
@@ -66,22 +70,35 @@ const Comments = () => {
       }
     } catch (error) {
       console.error("Error posting comment:", error)
-      setError("Failed to post comment. Please try again.")
+      setError(error.response?.data?.error || "Failed to post comment. Please try again.")
     } finally {
       setIsSubmitting(false)
     }
   }
 
   const handleLike = async (id) => {
-    // Optimistically update the like count
-    setComments((prevComments) => prevComments.map((c) => (c._id === id ? { ...c, likes: (c.likes || 0) + 1 } : c)))
+    const current = comments.find((c) => c._id === id)
+    if (!current || current.liked) return
+
+    setComments((prevComments) =>
+      prevComments.map((c) => (c._id === id ? { ...c, likes: (c.likes || 0) + 1, liked: true } : c)),
+    )
 
     try {
-      await axios.put(`/api/comment/like/${id}`)
+      await axios.put(`/api/comment/like/${id}`, null, { withCredentials: true })
     } catch (error) {
       console.error("Error liking comment:", error)
-      // Revert the optimistic update on error
-      setComments((prevComments) => prevComments.map((c) => (c._id === id ? { ...c, likes: (c.likes || 0) - 1 } : c)))
+      if (error.response?.status === 429) {
+        setComments((prevComments) =>
+          prevComments.map((c) => (c._id === id ? { ...c, likes: Math.max((c.likes || 1) - 1, 0), liked: true } : c)),
+        )
+        return
+      }
+      setComments((prevComments) =>
+        prevComments.map((c) =>
+          c._id === id ? { ...c, likes: Math.max((c.likes || 1) - 1, 0), liked: false } : c,
+        ),
+      )
     }
   }
 
@@ -190,9 +207,11 @@ const Comments = () => {
                   <p className="text-sm text-gray-700 mb-2">{comment.comment}</p>
                   <button
                     onClick={() => handleLike(comment._id)}
-                    className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700"
+                    disabled={comment.liked}
+                    aria-pressed={comment.liked ? "true" : "false"}
+                    className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700 disabled:cursor-default"
                   >
-                    <Heart size={14} className={comment.likes > 0 ? "fill-red-500 text-red-500" : ""} />
+                    <Heart size={14} className={comment.liked ? "fill-red-500 text-red-500" : ""} />
                     <span>{comment.likes || 0}</span>
                   </button>
                 </div>
