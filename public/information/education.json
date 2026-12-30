@@ -3,8 +3,7 @@
     "name": "Massachusetts Institute of Technology",
     "description": [
       "Bachelor of Science in Computer Science, GPA: 4.7/5.0",
-      "Cambridge, MA",
-      "BS in Computer Science and Engineering, GPA: 4.6/5"
+      "Cambridge, MA"
     ],
     "year": "Aug 2018 - May 2022",
     "tags": ["education"],
@@ -168,7 +167,7 @@
         "links": [
           {
             "name": "Class Website",
-            "link": "http: //vis.csail.mit.edu/classes/6.894/"
+            "link": "http://vis.csail.mit.edu/classes/6.894/"
           }
         ],
         "year": "Spring 2021",

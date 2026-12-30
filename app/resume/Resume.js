@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import ResumePlusPlus from "./resume++";
-import { Download, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 export default function Resume() {
   const [isIframeLoaded, setIsIframeLoaded] = useState(false);
@@ -10,7 +10,6 @@ export default function Resume() {
 
   const id = "17BKQrfpLi5IcTNLteQFf-x9ryXTra822";
   const preview = `https://drive.google.com/file/d/${id}/preview`;
-  const view = `https://drive.google.com/file/d/${id}/view`;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,18 +24,6 @@ export default function Resume() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex flex-col items-center space-y-6">
-        <div className="flex space-x-4">
-          <a
-            href={view}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-          >
-            <Download className="mr-2 h-5 w-5" />
-            Download Resume
-          </a>
-        </div>
-
         <div className="w-full max-w-3xl">
           <div className="relative w-full" style={{ paddingTop: "141.4%" }}>
             {!isIframeLoaded && !iframeError && (
@@ -51,7 +38,7 @@ export default function Resume() {
             )}
             <iframe
               title="resume"
-              className={`absolute top-0 left-0 w-full h-full border-none ${isIframeLoaded ? "opacity-100" : "opacity-0"}`}
+              className={`absolute top-0 left-0 h-full w-full border-none ${isIframeLoaded ? "opacity-100" : "opacity-0"}`}
               src={preview}
               onLoad={() => setIsIframeLoaded(true)}
               onError={() => setIframeError(true)}

@@ -1,6 +1,7 @@
 [
   {
-    "name": "Software Engineer II - Generated Content Team @ Instacart",
+    "name": "Instacart",
+    "title": "Software Engineer II, Generated Content Team",
     "year": "May 2023 - Present · Dallas, TX",
     "description": [
       "Improved Instacart’s nutritional attribute coverage by 3% by designing and launching a reusable ingestion pipeline for large open-source datasets, enabling scalable integration of new sources and supporting Instacart’s health strategy.",
@@ -22,7 +23,8 @@
     "tags": ["work"]
   },
   {
-    "name": "Software Engineer, Robotics UX Engineer, Researcher Designer @ Tutor Intelligence",
+    "name": "Tutor Intelligence",
+    "title": "Software Engineer, Robotics UX Engineer, Researcher Designer",
     "year": "May 2022 - January 2023 · Boston, MA",
     "description": [
       "Built a new customer portal in under three months enabling users to interact with robots, configure robot settings, start multiple job types, see job metrics, and get billing reports which led to a patent (ReactJS, Typescript, gRPC).",
@@ -96,7 +98,8 @@
     "tags": ["work"]
   },
   {
-    "name": "Twitter SWE - Software Engineer Intern",
+    "name": "Twitter",
+    "title": "Software Engineer Intern",
     "year": "June 2021 - August 2021 · Dallas, TX",
     "description": [
       "Successfully integrated Zipkin tracing to sample the 200B daily SQL operations for data analysis in BigQuery.",
@@ -124,14 +127,15 @@
       },
       {
         "name": "3 min talk",
-        "link": "https: //www.youtube.com/watch?v=CRcruJ3Eu7o"
+        "link": "https://www.youtube.com/watch?v=CRcruJ3Eu7o"
       }
     ],
     "icon": "logos/lids.jpg",
     "tags": ["work", "research"]
   },
   {
-    "name": "Facebook SWE - Software Engineer Intern",
+    "name": "Facebook",
+    "title": "Software Engineer Intern",
     "year": "June 2020 - August 2020 · Dallas, TX",
     "description": [
       "Developed an internal tool for debugging and E2E + snapshot testing of the Messenger B2C chat plugin.",
@@ -182,7 +186,7 @@
     "links": [
       {
         "name": "HKN",
-        "link": "https: //hkn.mit.edu/"
+        "link": "https://hkn.mit.edu/"
       }
     ],
     "tags": ["work"]
@@ -197,7 +201,7 @@
     "links": [
       {
         "name": "Facebook University",
-        "link": "https: //www.facebook.com/careers/students-and-grads/students"
+        "link": "https://www.metacareers.com/teams/programs/students/"
       }
     ],
     "tags": ["work"]

@@ -17,10 +17,10 @@
     "date": "2023-11-01"
   },
   {
-    "name": "Goal Tracker",
+    "name": "Uberman: daily goal tracker",
     "description": "A better way to track your goals!",
     "resources": "React.JS, Firebase, Tailwind",
-    "link": "https://main--myuberman.netlify.app/",
+    "link": "https://www.myuberman.com/",
     "id": "goals",
     "date": "2023-10-01"
   },

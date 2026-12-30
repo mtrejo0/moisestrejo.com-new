@@ -82,6 +82,7 @@ function ResumeItem({ item, nested = false }) {
   return (
     <li className={nested ? "border-l-2 border-black pl-4" : undefined}>
       <h3 className="text-xl font-semibold">{item.name}</h3>
+      {item.title ? <p className="text-gray-800">{item.title}</p> : null}
       <p className="text-gray-600">{item.year}</p>
       {item.description && item.description.length > 0 && (
         <ul className="list-disc list-inside mt-2 space-y-1">
