@@ -1,5 +1,13 @@
 [
   {
+    "name": "Marble Layout",
+    "description": "Enter floor and wall sizes, group them into rooms, choose marble dimensions, and see the tile count with a flat layout and a 3D view.",
+    "id": "marbleLayout",
+    "type": "internal",
+    "component": "MarbleLayout",
+    "date": "2027-01-01"
+  },
+  {
     "name": "Poker",
     "description": "Play heads-up Texas Hold'em and get advice on whether to fold, check, call, bet, or raise.",
     "id": "poker",

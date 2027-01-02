@@ -1,3 +1,4 @@
+import { openGraphTags } from "../../lib/seo";
 import { notFound, redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -38,13 +39,11 @@ function playgroundAppMetadata(app) {
     alternates: {
       canonical: url,
     },
-    openGraph: {
+    openGraph: openGraphTags({
       title,
       description: app.description,
       url,
-      type: "website",
-      siteName: "Moises Trejo",
-    },
+    }),
     twitter: {
       card: "summary",
       title,
@@ -87,10 +86,11 @@ export async function generateMetadata({ params }) {
     return {
       title: externalApp.name,
       description: externalApp.description,
-      openGraph: {
+      openGraph: openGraphTags({
         title: externalApp.name,
         description: externalApp.description,
-      },
+        url: `${SITE_URL}/${externalApp.id}`,
+      }),
     };
   }
 
@@ -98,10 +98,11 @@ export async function generateMetadata({ params }) {
     return {
       title: p5Project.name,
       description: p5Project.description.join(" "),
-      openGraph: {
+      openGraph: openGraphTags({
         title: p5Project.name,
         description: p5Project.description.join(" "),
-      },
+        url: `${SITE_URL}/${encodeURIComponent(p5Project.id)}`,
+      }),
     };
   }
 
